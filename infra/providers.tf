@@ -1,14 +1,11 @@
-variable "project" {
-  type    = string
-  default = "repayflow"
-}
+provider "aws" {
+  region  = var.region
+  profile = var.aws_profile
 
-variable "region" {
-  type    = string
-  default = "us-east-1"
-}
-
-variable "aws_profile" {
-  type    = string
-  default = "default"
+  default_tags {
+    tags = {
+      project    = var.project
+      managed_by = "terraform"
+    }
+  }
 }
